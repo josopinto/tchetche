@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Contato</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .thank-you {
+            display: none;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .form-container {
+            display: block;
+        }
+
+        .form-container.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Formulário de Contato</h1>
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="name">Nome</label>
+                <input type="text" id="name" name="name" required aria-required="true">
+            </div>
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" required aria-required="true">
+            </div>
+            <div class="form-group">
+                <label for="subject">Assunto</label>
+                <select id="subject" name="subject" required>
+                    <option value="" disabled selected>Selecione...</option>
+                    <option value="duvida">Dúvida</option>
+                    <option value="sugestao">Sugestão</option>
+                    <option value="reclamacao">Reclamação</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="message">Mensagem</label>
+                <textarea id="message" name="message" required aria-required="true"></textarea>
+            </div>
+            <div class="form-group checkbox-label">
+                <input type="checkbox" id="terms" aria-labelledby="termsLabel">
+                <label for="terms" id="termsLabel">Eu concordo com os termos e condições</label>
+            </div>
+            <button type="submit" id="submitBtn" class="btn" disabled>Enviar</button>
+        </form>
+        <div id="thankYouMessage" class="thank-you">
+            <p>Obrigado por entrar em contato! Sua mensagem foi enviada com sucesso.</p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById("contactForm");
+        const submitBtn = document.getElementById("submitBtn");
+        const termsCheckbox = document.getElementById("terms");
+        const thankYouMessage = document.getElementById("thankYouMessage");
+        const formContainer = document.querySelector(".container");
+
+        // Habilitar/desabilitar o botão de envio com base no checkbox
+        termsCheckbox.addEventListener("change", () => {
+            submitBtn.disabled = !termsCheckbox.checked;
+        });
+
+        // Interceptar o envio do formulário
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();  // Evitar o envio padrão
+
+            // Mostrar a mensagem de agradecimento
+            formContainer.classList.add("hidden");
+            thankYouMessage.style.display = "block";
+
+            // Limpar os campos do formulário
+            form.reset();
+
+            // Desabilitar o botão novamente
+            submitBtn.disabled = true;
+        });
+    </script>
+</body>
+</html>
